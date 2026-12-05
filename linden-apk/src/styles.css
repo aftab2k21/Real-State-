@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  --color-paper: #f4f1ea;
+  --color-paper-2: #e7e1d6;
+  --color-ink: #14241c;
+  --color-muted: #5c6b63;
+  --color-line: #ddd6c8;
+  --color-grove: #0e6b4f;
+  --color-grove-deep: #0a4a36;
+  --color-grove-soft: #e7f3ec;
+  --color-card: #ffffff;
+  --color-on-grove: #f7fbf8;
+
+  --shadow-card: 0px 0px 0px 1px rgba(20, 36, 28, 0.06), 0px 1px 2px -1px rgba(20, 36, 28, 0.06),
+    0px 12px 28px -16px rgba(20, 36, 28, 0.28);
+  --shadow-card-hover: 0px 0px 0px 1px rgba(14, 107, 79, 0.28), 0px 16px 36px -18px rgba(20, 36, 28, 0.34);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.chip-row {
+  scrollbar-width: none;
+}
+
+.chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: var(--color-paper-2);
+  font-family: var(--font-sans);
+}
+
+.linden-pin-wrap {
+  background: transparent;
+  border: 0;
+}
+
+.linden-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.5rem;
+  height: 1.75rem;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-grove-deep);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-card);
+  white-space: nowrap;
+}
+
+.linden-pin.is-selected {
+  background: var(--color-grove);
+  color: var(--color-on-grove);
+}
+
+/* Android edge-to-edge: keep content clear of status/gesture bars */
+main > header { padding-top: env(safe-area-inset-top, 0px); }
+section[aria-label="Listings"] { padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
